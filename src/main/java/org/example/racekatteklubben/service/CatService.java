@@ -12,6 +12,8 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.LocalDate;
+import java.time.Period;
 import java.util.List;
 
 @Service
@@ -23,8 +25,8 @@ public class CatService {
         this.catRepository = catRepository;
     }
 
-    public int addCat(String imageUrl, String catName, Race race, int age, YearOrMonth yearOrMonth, Gender gender, int memberId, MultipartFile file)throws IOException {
-        validateCat(catName, race, age,yearOrMonth, gender);
+    public int addCat(String imageUrl, String catName, Race race, LocalDate birthDate, Gender gender, int memberId, MultipartFile file)throws IOException {
+        validateCat(catName, race, birthDate, gender);
 
         String fileName = null;
         if (file != null && !file.isEmpty()) {
@@ -34,7 +36,7 @@ public class CatService {
             Files.write(path, file.getBytes());
         }
 
-        Cat cat = new Cat(imageUrl, catName, race, age,yearOrMonth, gender, memberId);
+        Cat cat = new Cat(imageUrl, catName, race, birthDate, gender, memberId);
 
         if (fileName != null) {
             cat.setImages(fileName);
@@ -60,21 +62,21 @@ public class CatService {
                 new IllegalArgumentException("Kat med id " + catId + " blev ikke fundet"));
     }
 
-    public void updateCat(int id, String imageUrl, String catName, Race race, int age, YearOrMonth yearOrMonth, Gender gender, int memberId) {
+    public void updateCat(int id, String imageUrl, String catName, Race race, LocalDate birthDate, Gender gender, int memberId) {
         Cat existingCat = findCatById(id);
 
         if (existingCat == null) {
             throw new IllegalArgumentException("Cat with id " + id + " does not exist");
         }
 
-        validateCat(catName, race, age, yearOrMonth, gender);
+        validateCat(catName, race, birthDate, gender);
 
-        Cat cat = new Cat(id, imageUrl, catName, race, age,yearOrMonth, gender, memberId);
+        Cat cat = new Cat(id, imageUrl, catName, race, birthDate, gender, memberId);
         catRepository.updateCat(cat);
     }
 
     public List<Cat> seachForCat(String keyword) {
-      return catRepository.searchForCat( keyword);
+        return catRepository.searchForCat( keyword);
     }
 
 
@@ -93,7 +95,8 @@ public class CatService {
     public void removeCatByMemberId(int memberId) {catRepository.deleteCatByMemberId(memberId);}
 
 
-    private void validateCat(String catName, Race race, int age, YearOrMonth yearOrMonth, Gender gender) {
+
+    private void validateCat(String catName, Race race, LocalDate birthDate, Gender gender) {
         if (catName == null || catName.isEmpty()) {
             throw new IllegalArgumentException("Du skal give en kat et navn");
         }
@@ -102,12 +105,15 @@ public class CatService {
             throw new IllegalArgumentException("Du skal vælge en race");
         }
 
-        if ( age <= 0 || age > 18 ) {
-            throw new IllegalArgumentException("Du skal angive en alder mellem 0 og 18");
-        }
+        if (birthDate != null) {
+            int age = Period.between(birthDate, LocalDate.now()).getYears();
 
-        if (yearOrMonth == null) {
-            throw new IllegalArgumentException("Du skal angive et år eller en måned");
+            if ( age <= 0 || age > 18 ) {
+                throw new IllegalArgumentException("Du skal angive en alder mellem 0 og 18");
+            }
+        }
+        if (birthDate == null) {
+            throw new IllegalArgumentException("Du skal angive en fødselsdato");
         }
 
         if (gender == null) {

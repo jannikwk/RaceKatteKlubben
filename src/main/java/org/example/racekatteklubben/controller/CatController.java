@@ -57,7 +57,7 @@ public class CatController {
         model.addAttribute("cat", cat);
 
         try {
-            catService.addCat(cat.getImages(), cat.getCatName(), cat.getRace(), cat.getAge(), cat.getYearOrMonth(), cat.getGender(), member.getId(), file);
+            catService.addCat(cat.getImages(), cat.getCatName(), cat.getRace(), cat.getBirthDate(), cat.getGender(), member.getId(), file);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -89,7 +89,7 @@ public class CatController {
         model.addAttribute("cat", cat);
 
 
-        catService.updateCat(cat.getId(),cat.getImages(),cat.getCatName(),cat.getRace(),cat.getAge(), cat.getYearOrMonth(), cat.getGender(), member.getId());
+        catService.updateCat(cat.getId(),cat.getImages(),cat.getCatName(),cat.getRace(),cat.getBirthDate(), cat.getGender(), member.getId());
 
         return "redirect:/profile/cats";
     }

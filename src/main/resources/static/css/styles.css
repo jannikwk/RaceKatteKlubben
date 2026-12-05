@@ -308,6 +308,7 @@ td {
     padding: 10px;
     border-bottom: 1px solid #ddd;
     color: black;
+    text-align: center;
 }
 
 th {

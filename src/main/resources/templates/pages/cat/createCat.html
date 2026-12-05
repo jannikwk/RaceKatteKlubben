@@ -32,19 +32,8 @@
         </div>
 
         <div class="input-field">
-            <Label for="age">Alder:</Label>
-            <input type="number" id="age" name="age" th:value="*{age}" placeholder="Indtast alder...">
-        </div>
-
-        <div class="option-dropdown">
-            <label for="yearOrMonth">År eller måned:</label>
-            <select  th:field="*{yearOrMonth}" id="yearOrMonth" placeholder="Vælg år eller måned ...">
-                <option value=""disabled selected>vælg år eller måned...</option>
-                <option th:each="yearOrMonth : ${yearOrMonths}"
-                        th:value="${yearOrMonth}"
-                        th:text="${yearOrMonth}">
-                </option>
-            </select>
+            <Label for="birthDate">Fødselsdato:</Label>
+            <input type="date" id="birthDate" name="birthDate" th:value="*{birthDate}" placeholder="Indtast alder...">
         </div>
 
         <div class="option-dropdown">

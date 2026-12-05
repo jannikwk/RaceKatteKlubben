@@ -9,8 +9,8 @@
             <th>#</th>
             <th>Billede</th>
             <th>Navn</th>
+            <th>Fødselsdato</th>
             <th>Alder</th>
-            <th>År/Måned</th>
             <th>Race</th>
             <th>Køn</th>
             <th>Handlinger</th>
@@ -19,10 +19,14 @@
         <tbody>
         <tr th:each="cat : ${cats}">
             <td th:text="${cat.id}"></td>
-            <td><img th:src="@{'/images/' + ${cat.images}}" alt="cat Image" width="100"></td>
+            <td>
+                <img th:if="${cat.images != null and !#strings.isEmpty(cat.images)}"
+                     th:src="@{'/images/' + ${cat.images}}" alt="cat Image" width="100">
+                <span th:unless="${cat.images != null and !#strings.isEmpty(cat.images)}">Intet billede</span>
+            </td>
             <td th:text="${cat.catName}"></td>
-            <td th:text="${cat.age}"></td>
-            <td th:text="${cat.yearOrMonth}"></td>
+            <td th:text="${cat.birthDate}"></td>
+            <td th:text="${cat.ageText}"></td>
             <td th:text="${cat.race}"></td>
             <td th:text="${cat.gender}"></td>
             <td class="cat-actions" th:insert="~{components/tables/cat-actions :: catActions(${cat})}"></td>

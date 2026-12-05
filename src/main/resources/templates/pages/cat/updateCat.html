@@ -14,12 +14,12 @@
         <input type="hidden" name="id" th:value="*{id}">
         <div class="input-field">
             <label for="name">Images:</label>
-            <input type="text" th:field="*{images}" id="images" placeholder="Intast bilde...">
+            <input type="text" th:field="*{images}" id="images" placeholder="Indtast bilde...">
         </div>
 
         <div class="input-field">
             <label for="name">Navn:</label>
-            <input type="text" th:field="*{catName}" id="name" placeholder="Intast navn...">
+            <input type="text" th:field="*{catName}" id="name" placeholder="Indtast navn...">
         </div>
 
         <div class="option-dropdown">
@@ -35,20 +35,10 @@
         </div>
 
         <div class="input-field">
-            <label for="name">Alder:</label>
+            <label for="birthDate">Fødselsdato:</label>
+            <input type="date" th:field="*{birthDate}" id="birthDate" placeholder="Indtast fødselsdato...">
+        </div>
 
-            <input type="text" th:field="*{age}" id="age" placeholder="Intast alder...">
-        </div>
-        <div class="option-dropdown">
-            <label for="name">År eller måned:</label>
-            <select  th:field="*{yearOrMonth}" id="yearOrMonth" placeholder="Vælg år eller måned ...">
-                <option value=""disabled selected>vælg år eller måned...</option>
-                <option th:each="yearOrMonth : ${yearOrMonths}"
-                th:value="${yearOrMonth}"
-                th:text="${yearOrMonth}">
-                </option>
-                </select>
-        </div>
         <div class="option-dropdown">
             <label for="name">Køn:</label>
             <select  th:field="*{gender}" id="gender" placeholder="Vælg køn...">
@@ -68,7 +58,6 @@
             <button type="submit" id="update-cat">Opdater</button>
             <a th:href="@{/profile/cats}">
                 <button type="button" id="cancel">Cancel</button>
-
             </a>
         </div>
     </form>

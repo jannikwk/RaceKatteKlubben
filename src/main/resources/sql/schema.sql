@@ -14,8 +14,7 @@ CREATE TABLE IF NOT EXISTS cats (
     image VARCHAR(255),
     cat_name VARCHAR(30) not null,
     race VARCHAR(50),
-    age  INT,
-    year_or_month VARCHAR(10),
+    birth_date DATE,
     gender VARCHAR(10),
     member_id int,
 

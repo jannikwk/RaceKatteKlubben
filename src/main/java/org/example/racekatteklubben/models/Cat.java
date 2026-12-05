@@ -4,6 +4,8 @@ import org.example.racekatteklubben.models.enums.Gender;
 import org.example.racekatteklubben.models.enums.Race;
 import org.example.racekatteklubben.models.enums.YearOrMonth;
 
+import java.time.LocalDate;
+import java.time.Period;
 import java.time.Year;
 import java.util.List;
 
@@ -12,32 +14,28 @@ public class Cat {
     private String images;
     private String catName;
     private Race race;
-    private int age;
-    private YearOrMonth yearOrMonth;
-    private String memberId;
+    private LocalDate birthDate;
     private Gender gender;
     private List<String> awards;
     private int ownerId;
 
     public Cat() {}
 
-    public Cat(String images, String catName, Race race, int age,YearOrMonth yearOrMonth, Gender gender, int ownerId) {
+    public Cat(String images, String catName, Race race, LocalDate birthDate, Gender gender, int ownerId) {
         this.images = images;
         this.catName = catName;
         this.race = race;
-        this.age = age;
-        this.yearOrMonth = yearOrMonth;
+        this.birthDate = birthDate;
         this.gender = gender;
         this.ownerId = ownerId;
     }
 
-    public Cat(int id, String images, String catName, Race race, int age,YearOrMonth yearOrMonth, Gender gender, int ownerId) {
+    public Cat(int id, String images, String catName, Race race, LocalDate birthDate, Gender gender, int ownerId) {
         this.id = id;
         this.images = images;
         this.catName = catName;
         this.race = race;
-        this.age = age;
-        this.yearOrMonth = yearOrMonth;
+        this.birthDate = birthDate;
         this.gender = gender;
         this.ownerId = ownerId;
     }
@@ -74,12 +72,34 @@ public class Cat {
         this.race = race;
     }
 
-    public int getAge() {
-        return age;
+    public LocalDate getBirthDate() {
+        return birthDate;
     }
 
-    public void setAge(int age) {
-        this.age = age;
+    public void setBirthDate(LocalDate birthDate) {
+        this.birthDate = birthDate;
+    }
+
+    public String getAgeText() {
+        if (birthDate == null) {
+            return "";
+        }
+
+        Period age = calculateAge();
+
+        if (age.getYears() > 0 && age.getMonths() > 0) {
+            return age.getYears() + " år " + age.getMonths() + " måneder";
+        }
+
+        if (age.getMonths() > 0) {
+            return age.getMonths() + " måneder";
+        }
+
+        return age.getDays() == 0 ? "Under 1 måned" : age.getDays() + (age.getDays() == 1 ? " dag" : " dage");
+    }
+
+    private Period calculateAge() {
+        return Period.between(birthDate, LocalDate.now());
     }
 
     public Gender getGender() {
@@ -105,8 +125,4 @@ public class Cat {
     public void setOwnerId(int ownerId) {
          this.ownerId = ownerId;
     }
-
-    public YearOrMonth getYearOrMonth() {return yearOrMonth;}
-
-    public void  setYearOrMonth(YearOrMonth yearOrMonth) {this.yearOrMonth = yearOrMonth;}
 }

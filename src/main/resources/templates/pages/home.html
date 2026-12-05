@@ -15,15 +15,15 @@
             <form th:replace="~{/components/search/searchbar :: searchBar(@{/cats/search}, 'Søg efter katte..')}"></form>
 
             <div class="cat-card" th:each="cat: ${cats}">
-                <img th:src="@{'/images/' + ${cat.images}}" alt="Cat Image">
+                <img th:if="${cat.images != null and !#strings.isEmpty(cat.images)}" th:src="@{'/images/' + ${cat.images}}" alt="Cat Image">
+                <span th:unless="${cat.images != null and !#strings.isEmpty(cat.images)}">Intet billede</span>
 
                 <div class="cat-info">
                     <h3 th:text="${cat.catName}"></h3>
-                    <p>Alder: <span th:text="${cat.age}"></span></p>
-                    <p th:text="${cat.yearOrMonth}"></p>
+                    <p>Alder: <span th:text="${cat.ageText}"></span></p>
+                    <p th:text="${cat.birthDate}"></p>
                     <p th:text="${cat.race}"></p>
                     <p th:text="${cat.gender}"></p>
-                    <p>Ejer id: <span th:text="${cat.ownerId}"></span></p>
                 </div>
             </div>
         </div>
