@@ -4,7 +4,6 @@ import org.example.racekatteklubben.models.interfaces.ICatRepository;
 import org.example.racekatteklubben.models.Cat;
 import org.example.racekatteklubben.models.enums.Gender;
 import org.example.racekatteklubben.models.enums.Race;
-import org.example.racekatteklubben.models.enums.YearOrMonth;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -106,9 +105,13 @@ public class CatService {
         }
 
         if (birthDate != null) {
+            if (birthDate.isAfter(LocalDate.now())) {
+                throw new IllegalArgumentException("Fødselsdatoen kan ikke være i fremtiden");
+            }
+
             int age = Period.between(birthDate, LocalDate.now()).getYears();
 
-            if ( age <= 0 || age > 18 ) {
+            if ( age < 0 || age > 18 ) {
                 throw new IllegalArgumentException("Du skal angive en alder mellem 0 og 18");
             }
         }

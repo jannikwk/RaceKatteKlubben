@@ -2,11 +2,10 @@ package org.example.racekatteklubben.models;
 
 import org.example.racekatteklubben.models.enums.Gender;
 import org.example.racekatteklubben.models.enums.Race;
-import org.example.racekatteklubben.models.enums.YearOrMonth;
+import org.springframework.format.annotation.DateTimeFormat;
 
 import java.time.LocalDate;
 import java.time.Period;
-import java.time.Year;
 import java.util.List;
 
 public class Cat {
@@ -14,7 +13,10 @@ public class Cat {
     private String images;
     private String catName;
     private Race race;
+
+    @DateTimeFormat(pattern = "yyyy-MM-dd")
     private LocalDate birthDate;
+
     private Gender gender;
     private List<String> awards;
     private int ownerId;
@@ -87,12 +89,13 @@ public class Cat {
 
         Period age = calculateAge();
 
+        String monthText = age.getMonths() == 1 ? " måned" : " måneder";
         if (age.getYears() > 0 && age.getMonths() > 0) {
-            return age.getYears() + " år " + age.getMonths() + " måneder";
+            return age.getYears() + " år " + age.getMonths() + monthText;
         }
 
         if (age.getMonths() > 0) {
-            return age.getMonths() + " måneder";
+            return age.getMonths() + monthText;
         }
 
         return age.getDays() == 0 ? "Under 1 måned" : age.getDays() + (age.getDays() == 1 ? " dag" : " dage");
