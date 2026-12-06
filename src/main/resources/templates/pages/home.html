@@ -9,36 +9,6 @@
     <nav th:replace="~{layout/navbar :: navbar}"></nav>
 
     <h1>Velkommen, <span th:text="${member.memberName}"></span>!</h1>
-
-    <div class="home-search-container">
-        <div class="cat-search">
-            <form th:replace="~{/components/search/searchbar :: searchBar(@{/cats/search}, 'Søg efter katte..')}"></form>
-
-            <div class="cat-card" th:each="cat: ${cats}">
-                <img th:if="${cat.images != null and !#strings.isEmpty(cat.images)}" th:src="@{'/images/' + ${cat.images}}" alt="Cat Image">
-                <span th:unless="${cat.images != null and !#strings.isEmpty(cat.images)}">Intet billede</span>
-
-                <div class="cat-info">
-                    <h3 th:text="${cat.catName}"></h3>
-                    <p>Alder: <span th:text="${cat.ageText}"></span></p>
-                    <p th:text="${cat.birthDate}"></p>
-                    <p th:text="${cat.race}"></p>
-                    <p th:text="${cat.gender}"></p>
-                </div>
-            </div>
-        </div>
-        <div class="member-search">
-            <form th:replace="~{/components/search/searchbar :: searchBar(@{/members/search}, 'Søg efter medlemmer...')}"></form>
-
-            <div class="member-card" th:each="member: ${members}">
-                <div class="member-info">
-                    <h3 th:text="${member.memberName}"></h3>
-                    <p th:text="${member.id}"></p>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <p th:if="${error}" th:text="${error}" style="color:red;"></p>
 </body>
 </html>

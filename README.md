@@ -19,8 +19,8 @@ Yderligere har fokus været på at bruge **Clean Architecture** principper for a
 ### Login
 ![Login](upload/screenshots/login-page.png)
 
-### Home Page
-![Home Page](upload/screenshots/home-page.png)
+###  Søg Katte
+![Cat Search Page](upload/screenshots/search-cats.png)
 
 ###  Katteliste
 ![Katteliste](upload/screenshots/cat-view.png)

@@ -104,14 +104,26 @@ public class CatController {
         return "redirect:/profile/cats";
     }
 
-    @PostMapping("/cats/search")
-    public String searchForCat(HttpSession session, Model model, @ModelAttribute Cat cat, @RequestParam String keyword) {
+    @GetMapping("/cats/search")
+    public String showSearchCats(HttpSession session, Model model) {
         Integer memberId = (Integer) session.getAttribute("memberId");
         Member member = memberService.findMemberById(memberId);
 
         model.addAttribute("member", member);
+        model.addAttribute("hasSearched", false);
+        return "pages/cat/search";
+    }
+
+    @PostMapping("/cats/search")
+    public String searchForCat(HttpSession session, Model model, @ModelAttribute Cat cat, @RequestParam(required = false, defaultValue = "") String keyword) {
+        Integer memberId = (Integer) session.getAttribute("memberId");
+        Member member = memberService.findMemberById(memberId);
+
+        model.addAttribute("member", member);
+        model.addAttribute("keyword", keyword);
+        model.addAttribute("hasSearched", true);
         model.addAttribute("cats", catService.seachForCat(keyword));
         model.addAttribute("cat", cat);
-        return "pages/home";
+        return "pages/cat/search";
     }
 }

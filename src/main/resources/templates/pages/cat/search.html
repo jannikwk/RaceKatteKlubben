@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Søg Katte | RaceKatteklubben</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <nav th:replace="~{layout/navbar :: navbar}"></nav>
+
+    <h1>Søg efter katte</h1>
+
+    <div class="search-page-container">
+        <div class="cat-search">
+            <form th:replace="~{/components/search/searchbar :: searchBar(@{/cats/search}, 'Søg efter katte..')}"></form>
+        </div>
+
+        <div class="cat-results">
+            <div th:if="${!hasSearched}" class="search-helper-box">
+                <p>Prøv at søge efter en kat ved at indtaste et søgeord i søgefeltet.</p>
+            </div>
+
+            <div th:if="${hasSearched and (cats == null or #lists.isEmpty(cats))}" class="search-error-box">
+                <p>Ingen katte fundet. Prøv et andet søgeord.</p>
+            </div>
+
+            <div th:if="${hasSearched and cats != null and !#lists.isEmpty(cats)}">
+                <div class="cat-card" th:each="cat: ${cats}">
+                    <div class="cat-card-image">
+                        <img th:if="${cat.images != null and !#strings.isEmpty(cat.images)}" th:src="@{'/images/' + ${cat.images}}" alt="Cat Image">
+                        <div th:unless="${cat.images != null and !#strings.isEmpty(cat.images)}" class="no-image-placeholder">
+                            <span>Intet billede</span>
+                        </div>
+                    </div>
+
+                    <div class="cat-info">
+                        <h3 th:text="${cat.catName}"></h3>
+                        <p><strong>Alder:</strong> <span th:text="${cat.ageText}"></span></p>
+                        <p><strong>Fødselsdato:</strong> <span th:text="${cat.birthDate}"></span></p>
+                        <p><strong>Race:</strong> <span th:text="${cat.race}"></span></p>
+                        <p><strong>Køn:</strong> <span th:text="${cat.gender}"></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

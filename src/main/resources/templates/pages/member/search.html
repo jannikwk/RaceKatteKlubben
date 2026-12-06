@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Søg Medlemmer | RaceKatteKlubben</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+    <nav th:replace="~{layout/navbar :: navbar}"></nav>
+
+    <h1>Søg efter medlemmer</h1>
+
+    <div class="search-page-container">
+        <div class="member-search">
+            <form th:replace="~{/components/search/searchbar :: searchBar(@{/members/search}, 'Søg efter medlemmer...')}"></form>
+        </div>
+
+        <div class="member-results">
+            <div th:if="${!hasSearched}" class="search-helper-box">
+                <p>Prøv at søge efter et medlem ved at indtaste et søgeord i søgefeltet.</p>
+            </div>
+
+            <div th:if="${hasSearched and (members == null or #lists.isEmpty(members))}" class="search-error-box">
+                <p>Ingen medlemmer fundet. Prøv et andet søgeord.</p>
+            </div>
+
+            <div th:if="${hasSearched and members != null and !#lists.isEmpty(members)}">
+                <div class="member-card" th:each="member: ${members}">
+                    <div class="member-info">
+                        <h3 th:text="${member.memberName}"></h3>
+                        <p><strong>Medlems ID:</strong> <span th:text="${member.id}"></span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

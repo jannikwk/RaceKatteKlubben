@@ -19,8 +19,8 @@ public class MemberController {
         this.memberService = memberService;
     }
 
-    @PostMapping("/search")
-    public String searchForMembers(HttpSession session, Model model, @RequestParam String keyword) {
+    @GetMapping("/search")
+    public String showSearchMembers(HttpSession session, Model model) {
         Integer memberId = (Integer) session.getAttribute("memberId");
         Member member = memberService.findMemberById(memberId);
 
@@ -29,8 +29,24 @@ public class MemberController {
         }
 
         model.addAttribute("member", member);
+        model.addAttribute("hasSearched", false);
+        return "pages/member/search";
+    }
+
+    @PostMapping("/search")
+    public String searchForMembers(HttpSession session, Model model, @RequestParam(required = false, defaultValue = "") String keyword) {
+        Integer memberId = (Integer) session.getAttribute("memberId");
+        Member member = memberService.findMemberById(memberId);
+
+        if (member == null) {
+            return "redirect:/login";
+        }
+
+        model.addAttribute("member", member);
+        model.addAttribute("keyword", keyword);
+        model.addAttribute("hasSearched", true);
         model.addAttribute("members", memberService.searchForMember(keyword));
-        return "pages/home";
+        return "pages/member/search";
     }
 
     @PostMapping("/delete/{id}")
